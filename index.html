@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sistema de Campeonato</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1>⚽ Campeonato de Futebol</h1>
+    <div class="champ-header">
+      <select id="champSelect"></select>
+      <button id="newChampBtn" class="btn btn-primary btn-sm">+ Novo</button>
+      <button id="renameChampBtn" class="btn btn-warning btn-sm" title="Renomear">✏️</button>
+      <button id="deleteChampBtn" class="btn btn-danger btn-sm" title="Excluir campeonato">🗑</button>
+    </div>
+    <nav>
+      <button class="tab active" data-tab="equipes">Equipes</button>
+      <button class="tab" data-tab="config">Configurar</button>
+      <button class="tab" data-tab="matches">Jogos</button>
+      <button class="tab" data-tab="standings">Classificação</button>
+    </nav>
+  </header>
+
+  <main>
+    <!-- Aba Equipes -->
+    <section id="tab-equipes" class="tab-content active">
+      <div class="card">
+        <h2 id="equipeFormTitle">Nova Equipe</h2>
+        <div class="form-row">
+          <input type="text" id="eqName" placeholder="Nome da equipe" maxlength="40">
+          <input type="text" id="eqCountry" placeholder="País" maxlength="30">
+          <select id="eqType">
+            <option value="club">Clube</option>
+            <option value="national">Seleção</option>
+          </select>
+        </div>
+        <div style="display:flex;align-items:center;gap:12px;margin-bottom:8px;flex-wrap:wrap">
+          <strong style="color:var(--accent);font-size:.9rem">Jogadores (mín. 11)</strong>
+          <span id="eqPlayerCount" class="info-text" style="margin:0">0 jogador(es)</span>
+          <span id="teamOverallDisplay" class="info-text" style="margin:0;color:var(--primary);font-weight:600">Overall: --</span>
+        </div>
+        <div class="player-form-row">
+          <input type="text" id="plName" placeholder="Nome do jogador" maxlength="30" style="flex:2">
+          <input type="number" id="plOverall" placeholder="Overall" min="1" max="99" style="width:70px">
+          <select id="plPosition" style="width:110px">
+            <option value="Goleiro">Goleiro</option>
+            <option value="Zagueiro">Zagueiro</option>
+            <option value="Lateral">Lateral</option>
+            <option value="Meio-Campista">Meio-Campista</option>
+            <option value="Atacante">Atacante</option>
+            <option value="Ponta">Ponta</option>
+          </select>
+          <input type="number" id="plNumber" placeholder="Camisa" min="1" max="99" style="width:70px">
+          <button id="addPlayerBtn" class="btn btn-primary btn-sm">+</button>
+          <button id="fillPlayersBtn" class="btn btn-secondary btn-sm" title="Preencher com jogadores sugeridos">Preencher</button>
+        </div>
+        <div id="eqPlayerList" class="player-list"></div>
+        <div style="display:flex;gap:8px;margin-top:12px">
+          <button id="saveTeamBtn" class="btn btn-success" style="flex:1">Salvar Equipe</button>
+          <button id="clearTeamBtn" class="btn btn-warning">Limpar</button>
+        </div>
+      </div>
+      <div class="card" style="margin-top:16px">
+        <h2>Equipes Cadastradas</h2>
+        <div id="registeredTeams"><p class="info-text">Nenhuma equipe cadastrada.</p></div>
+      </div>
+    </section>
+
+    <!-- Aba Configurar -->
+    <section id="tab-config" class="tab-content">
+      <div class="card">
+        <h2>Configurar Campeonato</h2>
+        <div class="form-row">
+          <label for="formatSelect">Formato:</label>
+          <select id="formatSelect">
+            <option value="pontos">Pontos Corridos</option>
+            <option value="mata">Mata-Mata</option>
+          </select>
+        </div>
+        <div id="configExtra">
+          <div class="form-row" id="returnMatchesRow">
+            <label><input type="checkbox" id="returnMatches" checked> Turno e Returno</label>
+          </div>
+          <div class="form-row" id="thirdPlaceRow">
+            <label><input type="checkbox" id="thirdPlaceMatch" checked> Disputa de 3º lugar</label>
+          </div>
+        </div>
+        <button id="generateBtn" class="btn btn-success">Gerar Campeonato</button>
+        <div id="configInfo" class="info-text"></div>
+      </div>
+      <div class="card" style="margin-top:16px">
+        <h2>Times do Campeonato</h2>
+        <div id="configTeamPicker" class="team-picker"></div>
+        <p id="configTeamCount" class="info-text">0 time(s) selecionado(s)</p>
+        <button id="updateTeamsBtn" class="btn btn-primary" style="width:100%;margin-top:8px">Atualizar Times</button>
+      </div>
+    </section>
+
+    <!-- Aba Jogos -->
+    <section id="tab-matches" class="tab-content">
+      <div class="card">
+        <h2>Jogos</h2>
+        <div style="display:flex;gap:8px;margin-bottom:12px;flex-wrap:wrap">
+          <button id="simulateRoundBtn" class="btn btn-primary">Simular Próxima Rodada</button>
+          <button id="simulateAllBtn" class="btn btn-warning">Simular Tudo</button>
+        </div>
+        <div id="matchesContainer"><p class="info-text">Configure e gere o campeonato primeiro.</p></div>
+      </div>
+    </section>
+
+    <!-- Aba Classificação -->
+    <section id="tab-standings" class="tab-content">
+      <div class="card">
+        <h2>Classificação</h2>
+        <div id="standingsContainer"><p class="info-text">Configure e gere o campeonato primeiro.</p></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Modal Novo Campeonato -->
+  <div id="newChampModal" class="modal">
+    <div class="modal-content" style="max-width:480px">
+      <span class="close">&times;</span>
+      <h3>Novo Campeonato</h3>
+      <div class="form-row">
+        <label>Nome / Temporada:</label>
+        <input type="text" id="newChampName" placeholder="Ex: Brasileirão 2026" maxlength="50">
+      </div>
+      <div class="form-row">
+        <label>Times participantes:</label>
+      </div>
+      <div id="newChampTeamPicker" class="team-picker"></div>
+      <p id="newChampTeamCount" class="info-text">0 time(s) selecionado(s)</p>
+      <button id="newChampSaveBtn" class="btn btn-success" style="width:100%;margin-top:8px">Criar Campeonato</button>
+    </div>
+  </div>
+
+  <!-- Modal Editar Resultado -->
+  <div id="resultModal" class="modal">
+    <div class="modal-content">
+      <span class="close">&times;</span>
+      <h3 id="modalTitle">Editar Resultado</h3>
+      <div id="modalBody"></div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
